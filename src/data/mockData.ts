@@ -244,4 +244,4 @@ export const stocks: Stock[] = [
   }
 ];
 
-export const watchlistCodes = ['001389', '301511', '603259', '002594', '601138', '600183'];
+export const watchlistCodes: Stock['code'][] = ['001389', '301511', '603259', '002594', '601138', '600183'];
