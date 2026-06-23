@@ -62,7 +62,11 @@ describe('Industry chain stock dashboard', () => {
 
     await user.click(within(drawer).getByRole('button', { name: 'AI终端应用' }));
 
-    expect(screen.getByRole('button', { name: 'AI终端应用' })).toHaveAttribute('aria-pressed', 'true');
+    const selectedNodeButton = screen
+      .getAllByRole('button', { name: 'AI终端应用' })
+      .find((button) => !drawer.contains(button));
+
+    expect(selectedNodeButton).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('heading', { name: 'AI终端应用 · 关联股票' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /002594 比亚迪/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /603986 兆易创新/ })).toBeInTheDocument();
