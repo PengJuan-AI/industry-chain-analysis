@@ -40,6 +40,7 @@ export default function App() {
   const handleSelectNode = (nodeId: string) => {
     setSelectedNodeId(nodeId);
     setStockSearch('');
+    setSectionsOpen((current) => ({ ...current, watchlist: false }));
   };
 
   return (
