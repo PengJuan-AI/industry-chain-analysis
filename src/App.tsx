@@ -56,7 +56,7 @@ export default function App() {
           <header className="workspace-header">
             <div>
               <p className="eyebrow">Industry Chain</p>
-              <h2>AI硬件产业链</h2>
+              <h2>{selectedChain.name}产业链</h2>
             </div>
             <span className="chain-count">{orderedNodes.length} 个环节</span>
           </header>
