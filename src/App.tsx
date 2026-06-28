@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import IndustryChainGraph from './components/IndustryChainGraph';
 import Sidebar from './components/Sidebar';
 import { chainNodes, industryChains, stocks, watchlistCodes } from './data/mockData';
 
@@ -60,9 +61,11 @@ export default function App() {
             </div>
             <span className="chain-count">{orderedNodes.length} 个环节</span>
           </header>
-          <div className="staging-panel">
-            图谱组件将在下一任务接入。当前节点数：{orderedNodes.length}
-          </div>
+          <IndustryChainGraph
+            nodes={orderedNodes}
+            selectedNodeId={selectedNodeId}
+            onSelectNode={handleSelectNode}
+          />
           {selectedNode ? (
             <div className="staging-panel">
               {selectedNode.name} 关联股票数：{selectedNodeStocks.length}；搜索词：{stockSearch}

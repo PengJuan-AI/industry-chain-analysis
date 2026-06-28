@@ -128,3 +128,88 @@ input {
   height: 100vh;
   box-shadow: -18px 0 36px rgba(15, 23, 42, 0.12);
 }
+
+.graph-panel {
+  position: relative;
+  margin-top: 24px;
+  min-height: 260px;
+  border: 1px solid #dbe3ef;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 34px 28px;
+  overflow-x: auto;
+}
+
+.graph-arrows {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  top: 122px;
+  width: calc(100% - 56px);
+  height: 24px;
+  pointer-events: none;
+}
+
+.chain-node-row {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(138px, 1fr));
+  gap: 28px;
+  min-width: 1120px;
+}
+
+.chain-node-card {
+  min-height: 178px;
+  border: 1px solid #cdd9e8;
+  border-radius: 8px;
+  padding: 16px;
+  background: #ffffff;
+  color: #162033;
+  text-align: left;
+  cursor: pointer;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 12px;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    border-color 180ms ease,
+    opacity 180ms ease,
+    background 180ms ease;
+}
+
+.chain-node-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+}
+
+.chain-node-card.selected {
+  border-color: #0f84d8;
+  background: #eef7ff;
+  box-shadow: 0 16px 34px rgba(15, 132, 216, 0.18);
+}
+
+.chain-node-card.dimmed {
+  opacity: 0.42;
+}
+
+.node-name {
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.node-description {
+  color: #5f708a;
+  line-height: 1.55;
+}
+
+.node-count {
+  justify-self: start;
+  border-radius: 999px;
+  background: #e7f1fb;
+  color: #075985;
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
