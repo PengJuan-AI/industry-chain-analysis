@@ -12,8 +12,10 @@ export default function IndustryChainGraph({
   selectedNodeId,
   onSelectNode
 }: IndustryChainGraphProps) {
+  const columnCount = Math.max(nodes.length, 1);
+
   return (
-    <div className="graph-panel" aria-label="AI硬件产业链流向图">
+    <section className="graph-panel" aria-label="AI硬件产业链流向图">
       <svg className="graph-arrows" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <marker id="arrow-head" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
@@ -39,7 +41,13 @@ export default function IndustryChainGraph({
           );
         })}
       </svg>
-      <div className="chain-node-row">
+      <div
+        className="chain-node-row"
+        style={{
+          gridTemplateColumns: `repeat(${columnCount}, minmax(138px, 1fr))`,
+          minWidth: `${columnCount * 160}px`
+        }}
+      >
         {nodes.map((node) => (
           <ChainNodeCard
             key={node.id}
@@ -50,6 +58,6 @@ export default function IndustryChainGraph({
           />
         ))}
       </div>
-    </div>
+    </section>
   );
 }
