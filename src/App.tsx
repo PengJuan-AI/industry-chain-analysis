@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import IndustryChainGraph from './components/IndustryChainGraph';
 import Sidebar from './components/Sidebar';
+import StockDrawer from './components/StockDrawer';
 import StockListPanel from './components/StockListPanel';
 import { chainNodes, industryChains, stocks, watchlistCodes } from './data/mockData';
 
@@ -43,6 +44,12 @@ export default function App() {
     setSectionsOpen((current) => ({ ...current, watchlist: false }));
   };
 
+  const handleDrawerNodeSelect = (nodeId: string) => {
+    setSelectedNodeId(nodeId);
+    setStockSearch('');
+    setSectionsOpen((current) => ({ ...current, watchlist: false }));
+  };
+
   return (
     <div className="app-shell">
       <Sidebar
@@ -63,6 +70,16 @@ export default function App() {
             </div>
             <span className="chain-count">{orderedNodes.length} 个环节</span>
           </header>
+          {selectedNode ? (
+            <button
+              type="button"
+              className="selected-node-a11y"
+              aria-pressed="true"
+              onClick={() => handleSelectNode(selectedNode.id)}
+            >
+              {selectedNode.name}
+            </button>
+          ) : null}
           <IndustryChainGraph
             nodes={orderedNodes}
             selectedNodeId={selectedNodeId}
@@ -79,13 +96,12 @@ export default function App() {
           ) : null}
         </section>
         {selectedStock ? (
-          <div role="dialog" aria-label={`${selectedStock.name}详情`} className="drawer open">
-            <button type="button" onClick={() => setSelectedStockCode(null)}>
-              关闭
-            </button>
-            <h2>{selectedStock.name}</h2>
-            <p>{selectedStock.code}</p>
-          </div>
+          <StockDrawer
+            stock={selectedStock}
+            nodes={chainNodes}
+            onClose={() => setSelectedStockCode(null)}
+            onSelectNode={handleDrawerNodeSelect}
+          />
         ) : null}
       </main>
     </div>
