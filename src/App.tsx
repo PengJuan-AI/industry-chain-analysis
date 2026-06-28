@@ -31,6 +31,9 @@ export default function App() {
       .filter((stock): stock is NonNullable<typeof stock> => Boolean(stock));
   }, [selectedNode]);
 
+  const getChainIdForNode = (nodeId: string) =>
+    industryChains.find((chain) => chain.nodeIds.includes(nodeId))?.id ?? selectedChainId;
+
   const handleSelectChain = (chainId: string) => {
     setSelectedChainId(chainId);
     setSelectedNodeId(null);
@@ -39,15 +42,14 @@ export default function App() {
   };
 
   const handleSelectNode = (nodeId: string) => {
+    setSelectedChainId(getChainIdForNode(nodeId));
     setSelectedNodeId(nodeId);
     setStockSearch('');
     setSectionsOpen((current) => ({ ...current, watchlist: false }));
   };
 
   const handleDrawerNodeSelect = (nodeId: string) => {
-    setSelectedNodeId(nodeId);
-    setStockSearch('');
-    setSectionsOpen((current) => ({ ...current, watchlist: false }));
+    handleSelectNode(nodeId);
   };
 
   return (
@@ -70,16 +72,6 @@ export default function App() {
             </div>
             <span className="chain-count">{orderedNodes.length} 个环节</span>
           </header>
-          {selectedNode ? (
-            <button
-              type="button"
-              className="selected-node-a11y"
-              aria-pressed="true"
-              onClick={() => handleSelectNode(selectedNode.id)}
-            >
-              {selectedNode.name}
-            </button>
-          ) : null}
           <IndustryChainGraph
             nodes={orderedNodes}
             selectedNodeId={selectedNodeId}

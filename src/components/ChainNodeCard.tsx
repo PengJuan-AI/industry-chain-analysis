@@ -13,6 +13,10 @@ export default function ChainNodeCard({
   isDimmed,
   onSelect
 }: ChainNodeCardProps) {
+  const nameId = `${node.id}-name`;
+  const descriptionId = `${node.id}-description`;
+  const countId = `${node.id}-count`;
+
   return (
     <button
       type="button"
@@ -21,11 +25,18 @@ export default function ChainNodeCard({
         .join(' ')}
       onClick={() => onSelect(node.id)}
       aria-pressed={isSelected}
-      aria-label={`${node.name}，${node.stockCodes.length}只关联股票`}
+      aria-labelledby={nameId}
+      aria-describedby={`${descriptionId} ${countId}`}
     >
-      <span className="node-name">{node.name}</span>
-      <span className="node-description">{node.description}</span>
-      <span className="node-count">{node.stockCodes.length} 只股票</span>
+      <span id={nameId} className="node-name">
+        {node.name}
+      </span>
+      <span id={descriptionId} className="node-description">
+        {node.description}
+      </span>
+      <span id={countId} className="node-count">
+        {node.stockCodes.length} 只股票
+      </span>
     </button>
   );
 }
