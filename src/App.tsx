@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import IndustryChainGraph from './components/IndustryChainGraph';
 import Sidebar from './components/Sidebar';
+import StockListPanel from './components/StockListPanel';
 import { chainNodes, industryChains, stocks, watchlistCodes } from './data/mockData';
 
 export default function App() {
@@ -67,9 +68,13 @@ export default function App() {
             onSelectNode={handleSelectNode}
           />
           {selectedNode ? (
-            <div className="staging-panel">
-              {selectedNode.name} 关联股票数：{selectedNodeStocks.length}；搜索词：{stockSearch}
-            </div>
+            <StockListPanel
+              node={selectedNode}
+              stocks={selectedNodeStocks}
+              search={stockSearch}
+              onSearchChange={setStockSearch}
+              onSelectStock={setSelectedStockCode}
+            />
           ) : null}
         </section>
         {selectedStock ? (
